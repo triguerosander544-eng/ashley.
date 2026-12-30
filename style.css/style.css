@@ -1,0 +1,1157 @@
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Pacifico&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --pink: #ffb6d1;
+    --dark-pink: #e879a5;
+    --light-pink: #fff0f6;
+    --blue: #91d9f5;
+    --dark-blue: #459cc4;
+    --white: #ffffff;
+    --text: #76536b;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Quicksand', sans-serif;
+    color: var(--text);
+    background: linear-gradient(135deg, #ffe7f0, #f8eaff, #e3f6ff);
+    overflow-x: hidden;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.screen {
+    display: none;
+    min-height: 100vh;
+    width: 100%;
+    padding: 55px 20px 90px;
+    text-align: center;
+    align-items: center;
+    flex-direction: column;
+    justify-content: center;
+    animation: appear .7s ease;
+}
+
+.screen.active {
+    display: flex;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+h1 {
+    font-family: 'Pacifico', cursive;
+    color: #dc719c;
+    font-size: clamp(35px, 7vw, 55px);
+    line-height: 1.4;
+    margin: 12px 0;
+}
+
+h2 {
+    color: #dc719c;
+    font-size: clamp(25px, 5vw, 35px);
+    margin: 12px 0;
+}
+
+h3 {
+    color: #dc719c;
+}
+
+p {
+    line-height: 1.8;
+}
+
+.small-title {
+    color: #65b5d7;
+    letter-spacing: 3px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-top: 12px;
+}
+
+.intro,
+.subtitle {
+    max-width: 470px;
+    font-size: 15px;
+    margin: 8px auto 25px;
+}
+
+.little-note {
+    font-size: 12px;
+    margin-top: 22px;
+    color: #b77d9d;
+}
+
+.main-btn {
+    background: linear-gradient(135deg, #f59abd, #91d9f5);
+    color: white;
+    font-weight: 700;
+    padding: 15px 25px;
+    border-radius: 30px;
+    font-size: 14px;
+    margin-top: 15px;
+    box-shadow: 0 7px 18px #dc9cbd55;
+    transition: .3s;
+}
+
+.main-btn:hover {
+    transform: translateY(-4px) scale(1.04);
+}
+
+.main-btn:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.secondary-btn {
+    background: white;
+    color: #d977a0;
+    padding: 12px 20px;
+    border-radius: 25px;
+    margin-top: 10px;
+    border: 1px solid #f2c0d6;
+}
+
+/* HELLO KITTY INICIAL */
+
+.kitty {
+    width: 190px;
+    height: 180px;
+    position: relative;
+    margin: 0 auto 15px;
+    animation: float 3s ease-in-out infinite;
+}
+
+.kitty-face {
+    position: absolute;
+    width: 155px;
+    height: 120px;
+    background: white;
+    border: 3px solid #e8d9df;
+    border-radius: 48% 48% 43% 43%;
+    left: 18px;
+    top: 30px;
+    z-index: 2;
+}
+
+.bow {
+    position: absolute;
+    width: 65px;
+    height: 42px;
+    background: #f28bb5;
+    left: 113px;
+    top: 15px;
+    z-index: 4;
+    transform: rotate(-12deg);
+    border-radius: 40%;
+}
+
+.bow::before,
+.bow::after {
+    content: "";
+    position: absolute;
+    background: #f28bb5;
+    width: 28px;
+    height: 35px;
+    border-radius: 10px 20px;
+    top: 3px;
+}
+
+.bow::before {
+    left: -18px;
+    transform: rotate(-30deg);
+}
+
+.bow::after {
+    right: -18px;
+    transform: rotate(30deg);
+}
+
+.eye {
+    position: absolute;
+    width: 8px;
+    height: 12px;
+    background: #54434b;
+    border-radius: 50%;
+    top: 55px;
+}
+
+.left-eye {
+    left: 38px;
+}
+
+.right-eye {
+    right: 38px;
+}
+
+.nose {
+    position: absolute;
+    background: #f3c44f;
+    width: 12px;
+    height: 8px;
+    border-radius: 50%;
+    left: 69px;
+    top: 70px;
+}
+
+.whisker {
+    position: absolute;
+    height: 2px;
+    width: 23px;
+    background: #777;
+}
+
+.w1 {
+    left: 4px;
+    top: 72px;
+    transform: rotate(10deg);
+}
+
+.w2 {
+    left: 4px;
+    top: 82px;
+    transform: rotate(-8deg);
+}
+
+.w3 {
+    right: 4px;
+    top: 72px;
+    transform: rotate(-10deg);
+}
+
+.w4 {
+    right: 4px;
+    top: 82px;
+    transform: rotate(8deg);
+}
+
+.kitty-body {
+    position: absolute;
+    width: 65px;
+    height: 55px;
+    background: white;
+    border: 2px solid #e8d9df;
+    border-radius: 50%;
+    bottom: 0;
+    left: 63px;
+    z-index: 1;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* FONDO */
+
+.hearts-background {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: -1;
+}
+
+.floating-heart {
+    position: absolute;
+    bottom: -30px;
+    animation: rise linear forwards;
+    opacity: .65;
+}
+
+@keyframes rise {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* HABITACIÓN */
+
+.top-bar {
+    width: min(100%, 650px);
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #d777a0;
+}
+
+.room {
+    width: min(100%, 600px);
+    height: 340px;
+    background: linear-gradient(#ffe1ef 65%, #f7cde1 65%);
+    border: 7px solid white;
+    border-radius: 25px;
+    position: relative;
+    box-shadow: 0 12px 30px #b87d9c33;
+    margin: 15px auto;
+    overflow: hidden;
+}
+
+.room::before {
+    content: "🎀 HELLO KITTY 🎀";
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 12px;
+    font-weight: bold;
+    color: #d777a0;
+}
+
+.object {
+    position: absolute;
+    font-size: 35px;
+    background: #ffffffb5;
+    border: 2px solid white;
+    border-radius: 17px;
+    width: 85px;
+    height: 90px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: .3s;
+}
+
+.object:hover {
+    transform: scale(1.12) rotate(-5deg);
+    background: white;
+}
+
+.object small {
+    font-size: 10px;
+    color: #a96e8e;
+    font-weight: bold;
+}
+
+.teddy {
+    left: 8%;
+    top: 28%;
+}
+
+.letter {
+    right: 8%;
+    top: 28%;
+}
+
+.mirror {
+    left: 39%;
+    top: 24%;
+}
+
+.strawberry {
+    left: 8%;
+    bottom: 8%;
+}
+
+.gift {
+    right: 8%;
+    bottom: 8%;
+}
+
+.star {
+    left: 39%;
+    bottom: 8%;
+}
+
+.room-decoration {
+    position: absolute;
+    top: 52%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 23px;
+}
+
+.secret-box {
+    display: none;
+    position: fixed;
+    z-index: 10;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: min(90%, 380px);
+    background: white;
+    border: 3px solid #f6b4d0;
+    border-radius: 22px;
+    padding: 30px 20px;
+    box-shadow: 0 15px 60px #67465a55;
+    animation: appear .3s;
+}
+
+.secret-box.show {
+    display: block;
+}
+
+.close-btn {
+    position: absolute;
+    right: 12px;
+    top: 10px;
+    background: #ffe7f0;
+    color: #c96e94;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+}
+
+/* JUEGO */
+
+.heart-game {
+    display: grid;
+    grid-template-columns: repeat(3, 80px);
+    gap: 15px;
+    justify-content: center;
+    margin: 25px auto;
+}
+
+.heart-game button {
+    width: 80px;
+    height: 80px;
+    font-size: 35px;
+    border-radius: 20px;
+    background: white;
+    box-shadow: 0 5px 12px #d99cba44;
+    transition: .3s;
+}
+
+.heart-game button:active {
+    transform: scale(.8);
+}
+
+.heart-game button.collected {
+    opacity: .3;
+    pointer-events: none;
+}
+
+/* REGALOS */
+
+.gifts {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin: 30px 0;
+}
+
+.gifts button {
+    background: white;
+    border-radius: 20px;
+    width: 100px;
+    height: 105px;
+    font-size: 38px;
+    box-shadow: 0 5px 15px #d99cba44;
+    transition: .3s;
+}
+
+.gifts button:hover {
+    transform: translateY(-8px) rotate(5deg);
+}
+
+.gifts small {
+    display: block;
+    font-size: 10px;
+    color: #b47798;
+    font-weight: bold;
+}
+
+.gift-message {
+    background: white;
+    border-radius: 18px;
+    padding: 20px;
+    width: min(90%, 430px);
+    min-height: 85px;
+    box-shadow: 0 5px 15px #d99cba22;
+}
+
+/* PREGUNTAS */
+
+.quiz-card {
+    background: white;
+    padding: 30px 20px;
+    border-radius: 25px;
+    width: min(100%, 450px);
+    box-shadow: 0 10px 30px #c58cae33;
+    margin: 15px 0;
+}
+
+.answers {
+    display: grid;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.answers button {
+    background: #fff0f6;
+    color: #a45c80;
+    border: 1px solid #f5c4d8;
+    padding: 13px;
+    border-radius: 15px;
+    font-weight: bold;
+    transition: .2s;
+}
+
+.answers button:hover {
+    background: #dff5ff;
+    transform: scale(1.02);
+}
+
+/* CARTA */
+
+.letter-card {
+    background: #fffdfd;
+    width: min(100%, 490px);
+    border: 2px solid #f6c5d9;
+    border-radius: 25px;
+    padding: 28px 22px;
+    box-shadow: 0 10px 30px #bb83a633;
+    min-height: 350px;
+}
+
+.letter-decoration {
+    color: #7bc8eb;
+    font-size: 20px;
+    margin: 10px;
+}
+
+#chapterNumber {
+    color: #83bdd5;
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: bold;
+    margin: 18px 0;
+}
+
+.letter-card h3 {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.letter-kitty {
+    font-size: 45px;
+    margin: 15px;
+}
+
+.letter-text {
+    font-size: 15px;
+    min-height: 100px;
+    margin: 15px 0;
+    color: #78576b;
+}
+
+/* =================================
+   NUEVO FINAL ESPECIAL
+================================= */
+
+#final {
+    position: relative;
+    background:
+        radial-gradient(circle at 15% 20%, #ffffffb8 0 3px, transparent 4px),
+        radial-gradient(circle at 85% 30%, #ffffffb8 0 3px, transparent 4px),
+        linear-gradient(135deg, #ffe4ef, #f6eaff, #dff6ff);
+    overflow: hidden;
+    padding: 45px 20px 100px;
+}
+
+/* Decoración */
+
+#final::before,
+#final::after {
+    content: "♡";
+    position: absolute;
+    color: #83d3ed;
+    font-size: 65px;
+    opacity: .25;
+    animation: finalFloat 4s ease-in-out infinite;
+    pointer-events: none;
+}
+
+#final::before {
+    top: 12%;
+    left: 8%;
+}
+
+#final::after {
+    bottom: 12%;
+    right: 8%;
+    animation-delay: 1.5s;
+}
+
+@keyframes finalFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(-10deg);
+    }
+
+    50% {
+        transform: translateY(-18px) rotate(10deg);
+    }
+}
+
+/* Pantalla de la pregunta */
+
+.final-question-screen {
+    width: min(100%, 680px);
+    position: relative;
+    z-index: 2;
+    animation: finalAppear 1s ease;
+}
+
+.final-question-screen h1 {
+    font-size: clamp(30px, 6vw, 48px);
+    margin: 18px 0;
+}
+
+.final-intro {
+    max-width: 450px;
+    margin: 10px auto 25px;
+    color: #88647c;
+    font-size: 16px;
+}
+
+.final-question-card {
+    background: #ffffffd9;
+    border: 2px solid #f6c8dd;
+    border-radius: 30px;
+    padding: 30px 22px;
+    width: min(100%, 570px);
+    margin: 20px auto;
+    box-shadow: 0 15px 40px #c58cae33;
+    backdrop-filter: blur(8px);
+}
+
+.final-question-card h2 {
+    font-size: clamp(21px, 4vw, 29px);
+    line-height: 1.5;
+    color: #d56f9d;
+    margin-bottom: 20px;
+}
+
+.final-options {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.final-options button {
+    margin-top: 10px;
+    min-width: 190px;
+}
+
+.final-options .secondary-btn {
+    padding: 15px 25px;
+    font-weight: 700;
+    font-size: 14px;
+    box-shadow: 0 5px 15px #dc9cbd22;
+    transition: .3s;
+}
+
+.final-options .secondary-btn:hover {
+    transform: translateY(-4px) scale(1.04);
+    background: #effaff;
+}
+
+.final-decoration {
+    color: #76c8e4;
+    font-size: 27px;
+    margin-top: 25px;
+    letter-spacing: 8px;
+}
+
+/* Pantalla de Hello Kitty */
+
+.final-surprise {
+    display: none;
+    width: min(100%, 650px);
+    position: relative;
+    z-index: 2;
+    animation: finalAppear 1.2s ease;
+}
+
+.final-surprise.show {
+    display: block;
+}
+
+.surprise-title {
+    font-family: 'Pacifico', cursive;
+    color: #d879a4;
+    font-size: clamp(25px, 5vw, 37px);
+    margin-bottom: 8px;
+}
+
+.surprise-instruction {
+    font-size: 16px;
+    color: #579fbd;
+    font-weight: 700;
+    margin: 8px 0;
+    animation: instructionPulse 1.8s ease-in-out infinite;
+}
+
+@keyframes instructionPulse {
+    50% {
+        opacity: .55;
+        transform: scale(1.04);
+    }
+}
+
+/* HELLO KITTY GRANDE */
+
+.big-kitty {
+    position: relative;
+    width: 310px;
+    height: 355px;
+    margin: 30px auto 15px;
+    animation: kittyFloat 3s ease-in-out infinite;
+}
+
+@keyframes kittyFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-9px);
+    }
+}
+
+/* Cabeza */
+
+.big-kitty-head {
+    position: absolute;
+    width: 210px;
+    height: 175px;
+    top: 0;
+    left: 50px;
+    z-index: 3;
+}
+
+.big-kitty-face {
+    position: absolute;
+    width: 205px;
+    height: 160px;
+    top: 15px;
+    left: 2px;
+    background: #fff;
+    border: 4px solid #484047;
+    border-radius: 48% 48% 43% 43%;
+    z-index: 2;
+}
+
+/* Orejas */
+
+.big-kitty-ear {
+    position: absolute;
+    width: 75px;
+    height: 75px;
+    top: -4px;
+    background: white;
+    border: 4px solid #484047;
+    z-index: 1;
+}
+
+.big-kitty-ear.left {
+    left: 5px;
+    border-radius: 12px 60px 10px 10px;
+    transform: rotate(-15deg);
+}
+
+.big-kitty-ear.right {
+    right: 5px;
+    border-radius: 60px 12px 10px 10px;
+    transform: rotate(15deg);
+}
+
+/* Ojos */
+
+.big-kitty-eye {
+    position: absolute;
+    width: 13px;
+    height: 20px;
+    background: #39333a;
+    border-radius: 50%;
+    top: 75px;
+}
+
+.big-kitty-eye.left {
+    left: 55px;
+}
+
+.big-kitty-eye.right {
+    right: 55px;
+}
+
+/* Nariz */
+
+.big-kitty-nose {
+    position: absolute;
+    width: 17px;
+    height: 12px;
+    background: #f4c84f;
+    border-radius: 50%;
+    top: 100px;
+    left: 91px;
+}
+
+/* Bigotes */
+
+.big-kitty-whiskers {
+    position: absolute;
+    top: 100px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.big-kitty-whiskers.left {
+    left: 5px;
+}
+
+.big-kitty-whiskers.right {
+    right: 5px;
+}
+
+.big-kitty-whiskers span {
+    width: 28px;
+    height: 2px;
+    background: #777;
+}
+
+.big-kitty-whiskers.left span:nth-child(1) {
+    transform: rotate(12deg);
+}
+
+.big-kitty-whiskers.left span:nth-child(3) {
+    transform: rotate(-12deg);
+}
+
+.big-kitty-whiskers.right span:nth-child(1) {
+    transform: rotate(-12deg);
+}
+
+.big-kitty-whiskers.right span:nth-child(3) {
+    transform: rotate(12deg);
+}
+
+/* Lazo */
+
+.big-kitty-bow {
+    position: absolute;
+    width: 75px;
+    height: 50px;
+    top: 0;
+    right: -8px;
+    z-index: 5;
+}
+
+.big-kitty-bow span {
+    position: absolute;
+    width: 40px;
+    height: 38px;
+    background: #f28bb5;
+    border: 3px solid #484047;
+    border-radius: 50% 50% 20% 50%;
+}
+
+.big-kitty-bow span:first-child {
+    left: 0;
+    transform: rotate(25deg);
+}
+
+.big-kitty-bow span:nth-child(2) {
+    right: 0;
+    transform: rotate(-25deg) scaleX(-1);
+}
+
+.big-kitty-bow i {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    left: 29px;
+    top: 12px;
+    border-radius: 50%;
+    background: #f7c2d8;
+    border: 3px solid #484047;
+    z-index: 2;
+}
+
+/* Cuerpo */
+
+.big-kitty-body {
+    position: absolute;
+    width: 175px;
+    height: 185px;
+    left: 67px;
+    top: 155px;
+    background: white;
+    border: 4px solid #484047;
+    border-radius: 45% 45% 30% 30%;
+    z-index: 1;
+}
+
+/* Brazos */
+
+.big-kitty-arm {
+    position: absolute;
+    width: 48px;
+    height: 100px;
+    top: 20px;
+    background: white;
+    border: 4px solid #484047;
+    border-radius: 40px;
+    z-index: 5;
+}
+
+.big-kitty-arm.left {
+    left: -20px;
+    transform: rotate(-38deg);
+}
+
+.big-kitty-arm.right {
+    right: -20px;
+    transform: rotate(38deg);
+}
+
+/* Corazón transparente interactivo */
+
+.heart-container {
+    position: absolute;
+    width: 155px;
+    height: 140px;
+    top: 12px;
+    left: 6px;
+    z-index: 7;
+    background: transparent;
+    padding: 0;
+    border: none;
+    cursor: pointer;
+    transition: transform .3s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.heart-container:hover {
+    transform: scale(1.08);
+}
+
+.heart-container:active {
+    transform: scale(.94);
+}
+
+.heart-container svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+/* Borde del corazón */
+
+.heart-outline {
+    fill: rgba(145, 217, 245, .12);
+    stroke: #55b8d9;
+    stroke-width: 5;
+    stroke-linejoin: round;
+    filter: drop-shadow(0 4px 7px #76cce555);
+}
+
+/* Relleno */
+
+#heartFill {
+    fill: #75d5ed;
+    transition: y 3s cubic-bezier(.25, .8, .25, 1);
+}
+
+/* Cuando ya se tocó */
+
+.heart-container.filled {
+    pointer-events: none;
+    animation: heartGlow 1.5s ease-in-out infinite;
+}
+
+@keyframes heartGlow {
+    0%, 100% {
+        filter: drop-shadow(0 0 5px #72d8f4);
+    }
+
+    50% {
+        filter: drop-shadow(0 0 20px #72d8f4);
+    }
+}
+
+/* Mensaje definitivo */
+
+.ultimate-message {
+    display: none;
+    width: min(100%, 600px);
+    margin: 15px auto 20px;
+    animation: ultimateAppear 2s ease forwards;
+}
+
+.ultimate-message.show {
+    display: block;
+}
+
+.ultimate-message h1 {
+    color: #43b9d9;
+    font-size: clamp(27px, 6vw, 43px);
+    line-height: 1.5;
+    text-shadow: 0 3px 15px #80d8ef77;
+}
+
+.message-decoration {
+    font-size: 28px;
+    color: #54bad8;
+    letter-spacing: 7px;
+    margin-top: 18px;
+}
+
+@keyframes finalAppear {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes ultimateAppear {
+    from {
+        opacity: 0;
+        transform: translateY(35px) scale(.9);
+        filter: blur(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+/* MÚSICA */
+
+.music-control {
+    position: fixed;
+    bottom: 15px;
+    right: 15px;
+    z-index: 20;
+}
+
+.music-control button {
+    background: white;
+    border: 1px solid #f3bad2;
+    color: #d777a0;
+    border-radius: 25px;
+    padding: 11px 14px;
+    font-size: 11px;
+    font-weight: bold;
+    box-shadow: 0 5px 15px #b77d9d33;
+}
+
+/* CELULARES */
+
+@media (max-width: 450px) {
+
+    .screen {
+        padding: 40px 15px 85px;
+    }
+
+    .room {
+        height: 310px;
+    }
+
+    .object {
+        width: 72px;
+        height: 78px;
+        font-size: 29px;
+    }
+
+    .heart-game {
+        grid-template-columns: repeat(3, 70px);
+        gap: 12px;
+    }
+
+    .heart-game button {
+        width: 70px;
+        height: 70px;
+    }
+
+    .top-bar {
+        font-size: 10px;
+    }
+
+    .final-options {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .final-options button {
+        width: 100%;
+        max-width: 290px;
+    }
+
+    .final-question-card {
+        padding: 25px 17px;
+    }
+
+    .big-kitty {
+        transform: scale(.88);
+        transform-origin: top center;
+        margin-bottom: -35px;
+    }
+
+    .big-kitty-head {
+        transform-origin: top center;
+    }
+
+    .ultimate-message h1 {
+        font-size: 29px;
+    }
+}
+
+/* PANTALLAS MUY PEQUEÑAS */
+
+@media (max-width: 350px) {
+
+    .big-kitty {
+        transform: scale(.76);
+        margin-bottom: -65px;
+    }
+
+    .final-question-screen h1 {
+        font-size: 29px;
+    }
+
+    .final-question-card h2 {
+        font-size: 20px;
+    }
+}

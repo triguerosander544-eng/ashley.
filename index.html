@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Un pequeño mundo para ti 🎀</title>
+    <link rel="stylesheet" href="./style.css/style.css">
+</head>
+<body>
+
+    <div class="hearts-background" id="heartsBackground"></div>
+
+    <!-- INICIO -->
+    <section class="screen active" id="inicio">
+
+        <div class="kitty">
+            <div class="bow"></div>
+            <div class="kitty-face">
+                <span class="eye left-eye"></span>
+                <span class="eye right-eye"></span>
+                <span class="nose"></span>
+                <span class="whisker w1"></span>
+                <span class="whisker w2"></span>
+                <span class="whisker w3"></span>
+                <span class="whisker w4"></span>
+            </div>
+            <div class="kitty-body"></div>
+        </div>
+
+        <p class="small-title">HELLO KITTY PRESENTA...</p>
+        <h1>Un pequeño mundo<br>para ti 🎀</h1>
+
+        <p class="intro">
+            Preparé algo que quiero que descubras
+            poquito a poquito. ¿Te animas a entrar?
+        </p>
+
+        <button class="main-btn" onclick="startExperience()">
+            Tengo una sorpresa 🩵
+        </button>
+
+        <p class="little-note">Hecho con mucho cariño ♡</p>
+    </section>
+
+
+    <!-- HABITACIÓN -->
+    <section class="screen" id="habitacion">
+
+        <div class="top-bar">
+            <span>🎀 Hello Kitty's Room</span>
+            <span id="progress">0 / 6 secretos</span>
+        </div>
+
+        <h2>¡Bienvenida a mi pequeño mundo!</h2>
+
+        <p class="subtitle">
+            Hay cositas escondidas por aquí... toca los objetos.
+        </p>
+
+        <div class="room">
+
+            <button class="object teddy" onclick="showSecret(0)">
+                🧸<small>Osito</small>
+            </button>
+
+            <button class="object letter" onclick="showSecret(1)">
+                💌<small>Carta</small>
+            </button>
+
+            <button class="object mirror" onclick="showSecret(2)">
+                🪞<small>Espejo</small>
+            </button>
+
+            <button class="object strawberry" onclick="showSecret(3)">
+                🍓<small>Fresita</small>
+            </button>
+
+            <button class="object gift" onclick="showSecret(4)">
+                🎁<small>Regalo</small>
+            </button>
+
+            <button class="object star" onclick="showSecret(5)">
+                ⭐<small>Estrella</small>
+            </button>
+
+            <div class="room-decoration">🎀 🩵 🎀</div>
+        </div>
+
+        <div class="secret-box" id="secretBox">
+            <button class="close-btn" onclick="closeSecret()">✕</button>
+            <div id="secretContent"></div>
+        </div>
+
+        <button class="main-btn" id="roomNext"
+            onclick="goTo('juego')" disabled>
+            Continuar mi aventura 🩵
+        </button>
+
+        <p class="little-note" id="roomHint">
+            Primero descubrí los 6 secretos.
+        </p>
+
+    </section>
+
+
+    <!-- JUEGO DE CORAZONES -->
+    <section class="screen" id="juego">
+
+        <div class="kitty-small">🎀</div>
+
+        <p class="small-title">MINI JUEGO</p>
+
+        <h2>Busquemos los corazones</h2>
+
+        <p class="subtitle">
+            Hello Kitty perdió sus corazones celestes.
+            ¡Ayudame a encontrarlos!
+        </p>
+
+        <div class="heart-game">
+
+            <button onclick="collectHeart(this)">🌸</button>
+            <button onclick="collectHeart(this)">🩵</button>
+            <button onclick="collectHeart(this)">🎀</button>
+
+            <button onclick="collectHeart(this)">⭐</button>
+            <button onclick="collectHeart(this)">🩵</button>
+            <button onclick="collectHeart(this)">🍓</button>
+
+            <button onclick="collectHeart(this)">🩵</button>
+            <button onclick="collectHeart(this)">🐱</button>
+            <button onclick="collectHeart(this)">💗</button>
+
+        </div>
+
+        <p id="heartCounter">Corazones encontrados: 0 / 3</p>
+
+        <button class="main-btn" id="gameNext"
+            onclick="goTo('regalos')" disabled>
+            ¡Encontramos todos! 🎁
+        </button>
+
+    </section>
+
+
+    <!-- REGALOS -->
+    <section class="screen" id="regalos">
+
+        <p class="small-title">UNA PEQUEÑA SORPRESA</p>
+
+        <h2>Hay algo para vos...</h2>
+
+        <p class="subtitle">
+            Elegí cada regalito y descubrí lo que esconde.
+        </p>
+
+        <div class="gifts">
+
+            <button onclick="openGift(0)" id="gift0">
+                🎁<small>Regalito 1</small>
+            </button>
+
+            <button onclick="openGift(1)" id="gift1">
+                🎀<small>Regalito 2</small>
+            </button>
+
+            <button onclick="openGift(2)" id="gift2">
+                💝<small>Regalito 3</small>
+            </button>
+
+        </div>
+
+        <div class="gift-message" id="giftMessage">
+            <p>Elegí un regalito para abrirlo 🩵</p>
+        </div>
+
+        <button class="main-btn" id="giftNext"
+            onclick="goTo('quiz')" disabled>
+            Siguiente sorpresa
+        </button>
+
+    </section>
+
+
+    <!-- PREGUNTAS -->
+    <section class="screen" id="quiz">
+
+        <p class="small-title">UN MOMENTO DIVERTIDO</p>
+
+        <h2>Una preguntita para vos</h2>
+
+        <p class="subtitle">
+            No hay respuestas incorrectas, solo curiosidad. 🎀
+        </p>
+
+        <div class="quiz-card">
+
+            <h3>¿Qué creés que me gusta más de vos?</h3>
+
+            <div class="answers">
+
+                <button onclick="answerQuiz(0)">
+                    Tu manera de ser 🩵
+                </button>
+
+                <button onclick="answerQuiz(1)">
+                    Tus ojitos ✨
+                </button>
+
+                <button onclick="answerQuiz(2)">
+                    Absolutamente todo 🎀
+                </button>
+
+            </div>
+
+            <p id="quizResult"></p>
+
+        </div>
+
+        <button class="main-btn" id="quizNext"
+            onclick="goTo('carta')" disabled>
+            Hay algo que quiero contarte 💌
+        </button>
+
+    </section>
+
+
+    <!-- CARTA -->
+    <section class="screen" id="carta">
+
+        <p class="small-title">UNA CARTITA PARA VOS</p>
+
+        <h2>Todo eso que amo de ti 🩵</h2>
+
+        <p class="subtitle">
+            Cada página guarda una pequeña confesión...
+        </p>
+
+        <div class="letter-card">
+
+            <div class="letter-decoration">🎀 🩵 🎀</div>
+
+            <p id="chapterNumber">CAPÍTULO 1 DE 5</p>
+
+            <h3 id="chapterTitle"></h3>
+
+            <div class="letter-kitty" id="letterKitty">🐱</div>
+
+            <p class="letter-text" id="chapterText"></p>
+
+            <div class="letter-decoration">♡ 🩵 ♡</div>
+
+            <button class="main-btn" id="chapterButton"
+                onclick="nextChapter()">
+                Seguir leyendo 🩵
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- FINAL ESPECIAL -->
+    <section class="screen" id="final">
+
+        <!-- PREGUNTA FINAL -->
+        <div class="final-question-screen" id="finalQuestionScreen">
+
+            <p class="small-title">ANTES DE QUE TE VAYAS...</p>
+
+            <h1>Y si esto apenas comienza... 🩵</h1>
+
+            <p class="final-intro">
+                Después de todo lo que descubriste,
+                todavía tengo una preguntita para vos.
+            </p>
+
+            <div class="final-question-card">
+
+                <h2>
+                    ¿Me dejás seguir escribiendo esta historia con vos?
+                </h2>
+
+                <div class="final-options">
+
+                    <button class="main-btn" onclick="showFinalKitty()">
+                        Obvio que sí 🩵
+                    </button>
+
+                    <button class="secondary-btn" onclick="showFinalKitty()">
+                        Quiero ver qué nos espera ✨
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="final-decoration">🎀 ♡ 🩵 ♡ 🎀</div>
+
+        </div>
+
+
+        <!-- HELLO KITTY Y CORAZÓN -->
+        <div class="final-surprise" id="finalSurprise">
+
+            <h2 class="surprise-title">
+                Tengo algo más para vos...
+            </h2>
+
+            <p class="surprise-instruction" id="heartInstruction">
+                Tocá el corazoncito 🩵
+            </p>
+
+
+            <!-- HELLO KITTY -->
+            <div class="big-kitty">
+
+                <!-- CABEZA -->
+                <div class="big-kitty-head">
+
+                    <div class="big-kitty-ear left"></div>
+                    <div class="big-kitty-ear right"></div>
+
+                    <div class="big-kitty-face">
+
+                        <div class="big-kitty-eye left"></div>
+                        <div class="big-kitty-eye right"></div>
+
+                        <div class="big-kitty-nose"></div>
+
+                        <div class="big-kitty-whiskers left">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+
+                        <div class="big-kitty-whiskers right">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+
+                    </div>
+
+                    <!-- LAZO -->
+                    <div class="big-kitty-bow">
+                        <span></span>
+                        <span></span>
+                        <i></i>
+                    </div>
+
+                </div>
+
+
+                <!-- CUERPO -->
+                <div class="big-kitty-body">
+
+                    <div class="big-kitty-arm left"></div>
+                    <div class="big-kitty-arm right"></div>
+
+
+                    <!-- CORAZÓN TRANSPARENTE -->
+                    <button
+                        class="heart-container"
+                        id="heartButton"
+                        onclick="fillFinalHeart()"
+                        aria-label="Llenar el corazón celeste">
+
+                        <svg viewBox="0 0 200 180">
+
+                            <defs>
+                                <clipPath id="heartClip">
+                                    <path d="
+                                        M100 165
+                                        C80 145 15 105 15 55
+                                        C15 5 80 -5 100 45
+                                        C120 -5 185 5 185 55
+                                        C185 105 120 145 100 165Z
+                                    "/>
+                                </clipPath>
+                            </defs>
+
+                            <path
+                                class="heart-outline"
+                                d="
+                                    M100 165
+                                    C80 145 15 105 15 55
+                                    C15 5 80 -5 100 45
+                                    C120 -5 185 5 185 55
+                                    C185 105 120 145 100 165Z
+                                "
+                            />
+
+                            <rect
+                                id="heartFill"
+                                x="0"
+                                y="180"
+                                width="200"
+                                height="180"
+                                clip-path="url(#heartClip)"
+                            />
+
+                        </svg>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- MENSAJE DEFINITIVO -->
+            <div class="ultimate-message" id="ultimateMessage">
+
+                <h1>
+                    Entonces que esto sea apenas el comienzo… 🩵
+                </h1>
+
+                <div class="message-decoration">
+                    🎀 ♡ 🩵 ♡ 🎀
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- MÚSICA -->
+    <div class="music-control">
+
+        <button id="musicButton" onclick="toggleMusic()">
+            ♫ Música: apagada
+        </button>
+
+    </div>
+
+    <audio id="backgroundMusic" loop>
+        <source src="cancion.mp3" type="audio/mpeg">
+    </audio>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="./script.js/script.js"></script>
+
+</body>
+</html>
